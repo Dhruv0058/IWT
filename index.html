@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KATANA — SAKURA EDITION | 桜 — The Path to Mastery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Procedural Sakura Physics Canvas -->
+  <canvas id="sakura-canvas" aria-hidden="true"></canvas>
+
+  <!-- Atmospheric 2.5D Layered Environment -->
+  <div class="env-layers" aria-hidden="true">
+    <div class="env-mist env-mist-1"></div>
+    <div class="env-mist env-mist-2"></div>
+    <div class="crimson-moon"></div>
+    <!-- Distant Mountain Silhouettes -->
+    <svg class="mountain-layer mountain-far" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <path d="M0,260 L180,140 L340,220 L520,110 L720,210 L920,95 L1140,195 L1320,130 L1440,200 L1440,320 L0,320 Z"></path>
+    </svg>
+    <svg class="mountain-layer mountain-near" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <path d="M0,290 L220,190 L410,255 L640,165 L860,245 L1080,175 L1290,240 L1440,190 L1440,320 L0,320 Z"></path>
+    </svg>
+    <!-- Subtle Temple / Torii Silhouette -->
+    <svg class="temple-silhouette" viewBox="0 0 240 160" fill="none">
+      <path d="M20 42 Q120 26 220 42 L214 52 Q120 38 26 52 Z" fill="currentColor"/>
+      <rect x="44" y="64" width="152" height="8" fill="currentColor"/>
+      <rect x="64" y="50" width="10" height="105" fill="currentColor"/>
+      <rect x="166" y="50" width="10" height="105" fill="currentColor"/>
+      <rect x="115" y="42" width="10" height="24" fill="currentColor"/>
+    </svg>
+    <div class="paper-texture"></div>
+  </div>
+
+  <!-- Liquid Ink Page Transition Overlay -->
+  <div id="ink-transition" class="ink-transition" aria-hidden="true">
+    <div class="ink-blob"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="site-nav" id="site-nav">
+    <div class="nav-inner">
+      <button class="nav-brand" id="nav-home-btn" type="button" aria-label="Return to Sanctuary Home">
+        <span class="brand-kanji">桜</span>
+        <span class="brand-wordmark">KATANA <small>SAKURA EDITION</small></span>
+      </button>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <button class="nav-link active" data-view="home" type="button">Sanctuary</button>
+        <span class="nav-sep" aria-hidden="true">❖</span>
+        <button class="nav-link" data-view="quiz" type="button">Practice (394)</button>
+        <span class="nav-sep" aria-hidden="true">❖</span>
+        <button class="nav-link" data-view="exam" type="button">25-Q Exam</button>
+        <span class="nav-sep" aria-hidden="true">❖</span>
+        <button class="nav-link" data-view="revision" type="button">
+          Revision <span class="nav-badge" id="bookmark-count">0</span>
+        </button>
+      </nav>
+
+      <div class="nav-controls">
+        <button class="icon-btn" id="audio-toggle" type="button" aria-label="Toggle ambient soundscape" title="Ambient Soundscape (Off)">
+          <svg class="audio-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Switch between Midnight Sakura and Ivory Sakura" title="Switch Theme">
+          <svg class="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: CINEMATIC HOMEPAGE -->
+  <main id="view-home" class="view-section active">
+    <section class="hero-stage">
+      <div class="hero-content">
+        <p class="hero-eyebrow">
+          <span class="jp-sub">知識の道</span>
+          <span class="dot-sep">•</span>
+          <span>INTEGRATED WEB TECHNOLOGIES</span>
+        </p>
+        <h1 class="hero-title">THE ART OF<br><span class="title-accent">KNOWLEDGE</span></h1>
+        <p class="hero-desc">Cultivate knowledge. Embrace discipline. Discover mastery across 394 curated questions in Web Fundamentals, HTML5, UI/UX, CSS3 &amp; Bootstrap 5.</p>
+
+        <div class="hero-actions">
+          <button class="cta-ivory magnetic-btn" id="cta-begin" type="button">
+            <span class="cta-text">Begin Practice</span>
+            <span class="cta-kanji">始める</span>
+            <span class="cta-underline"></span>
+          </button>
+          <button class="cta-ghost" id="cta-exam" type="button">
+            Enter 25-Q Exam
+          </button>
+        </div>
+
+        <div class="hero-stats-strip">
+          <div class="h-stat">
+            <span class="h-stat-val" id="home-total">394</span>
+            <span class="h-stat-lbl">Total Scrolls</span>
+          </div>
+          <div class="h-stat">
+            <span class="h-stat-val" id="home-answered">0</span>
+            <span class="h-stat-lbl">Mastered</span>
+          </div>
+          <div class="h-stat">
+            <span class="h-stat-val" id="home-accuracy">0%</span>
+            <span class="h-stat-lbl">Precision</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Decorative Katana & Crimson Moon Visual -->
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-moon-ring"></div>
+        <svg class="katana-art" viewBox="0 0 420 420" fill="none">
+          <!-- Sakura Branch -->
+          <path d="M40 310 Q140 240 230 190 T390 95" stroke="var(--sakura-muted)" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="150" cy="235" r="7" fill="var(--sakura)"/>
+          <circle cx="220" cy="195" r="9" fill="var(--sakura-light)"/>
+          <circle cx="290" cy="150" r="6" fill="var(--sakura)"/>
+          <circle cx="340" cy="120" r="8" fill="var(--sakura-light)"/>
+          <!-- Sheathed Katana Silhouette -->
+          <g transform="rotate(-28 210 210)">
+            <rect x="40" y="204" width="230" height="12" rx="4" fill="var(--midnight-deep)" stroke="var(--sakura)" stroke-width="1.5"/>
+            <rect x="270" y="196" width="8" height="28" rx="2" fill="var(--crimson)"/>
+            <rect x="278" y="203" width="95" height="14" rx="2" fill="var(--midnight-soft)" stroke="var(--ivory-muted)" stroke-width="1.5"/>
+            <path d="M286 203 L294 217 M302 203 L310 217 M318 203 L326 217 M334 203 L342 217 M350 203 L358 217" stroke="var(--sakura-muted)" stroke-width="1.5"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Interactive Subject Cards (Scroll-driven) -->
+    <section class="subjects-section">
+      <div class="section-head">
+        <span class="section-kanji">四つの道</span>
+        <h2 class="section-title">Select Your Discipline</h2>
+        <p class="section-sub">Choose a scroll to focus your study, or enter the full 345-question dojo.</p>
+      </div>
+
+      <div class="subject-grid" id="subject-grid">
+        <!-- Populated by app.js -->
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 2: QUIZ / EXAM / REVISION STAGE -->
+  <main id="view-quiz" class="view-section">
+    <div class="dojo-shell">
+      <!-- Katana-Inspired Progress Indicator -->
+      <div class="katana-progress-wrap">
+        <div class="katana-progress-meta">
+          <span id="dojo-mode-label" class="mono-tag">PRACTICE DOJO</span>
+          <span id="dojo-timer" class="mono-tag hidden">25:00</span>
+          <span id="dojo-progress-text" class="mono-tag">0 / 394 (0%)</span>
+        </div>
+        <div class="katana-track">
+          <div class="katana-hilt" aria-hidden="true"></div>
+          <div class="katana-blade-bg">
+            <div class="katana-blade-fill" id="katana-fill" style="width: 0%"></div>
+          </div>
+          <div class="katana-milestones" id="katana-milestones" aria-hidden="true">
+            <span class="milestone">壱</span>
+            <span class="milestone">弐</span>
+            <span class="milestone">参</span>
+            <span class="milestone">極</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter & Control Bar -->
+      <div class="dojo-controls" id="dojo-controls">
+        <div class="unit-pills" id="unit-pills">
+          <button class="pill active" data-unit="ALL" type="button">All (394)</button>
+          <button class="pill" data-unit="UNIT 1" type="button">Unit 1 (50)</button>
+          <button class="pill" data-unit="UNIT 2" type="button">Unit 2 (28)</button>
+          <button class="pill" data-unit="UNIT 3" type="button">Unit 3 (82)</button>
+          <button class="pill" data-unit="UNIT 4" type="button">Unit 4 (185)</button>
+          <button class="pill" data-unit="UNIT 5" type="button">Unit 5 (49)</button>
+        </div>
+        <div class="dojo-tools">
+          <input type="search" id="search-input" class="dojo-search" placeholder="Search questions, tags, code..." aria-label="Search questions">
+          <button class="tool-btn active" id="btn-focus-mode" type="button">Focus</button>
+          <button class="tool-btn" id="btn-all-mode" type="button">All Feed</button>
+          <button class="tool-btn" id="btn-shuffle" type="button">Shuffle</button>
+          <button class="tool-btn danger" id="btn-reset" type="button">Reset</button>
+        </div>
+      </div>
+
+      <!-- Exam Submit Bar (Exam Mode Only) -->
+      <div class="exam-bar hidden" id="exam-bar">
+        <span id="exam-answered-count" class="mono-tag">0 / 25 Answered</span>
+        <button class="cta-ivory" id="btn-submit-exam" type="button">Submit Exam &amp; Reveal Ceremony</button>
+      </div>
+
+      <!-- Question Container -->
+      <div id="quiz-stage" class="quiz-stage"></div>
+
+      <!-- Focus Navigation -->
+      <div class="focus-nav" id="focus-nav">
+        <button class="nav-arrow" id="btn-prev" type="button">← Previous</button>
+        <div class="jump-box">
+          <span>Scroll</span>
+          <input type="number" id="jump-input" min="1" max="345" value="1" aria-label="Jump to question number">
+          <span id="jump-total">/ 345</span>
+        </div>
+        <button class="nav-arrow primary" id="btn-next" type="button">Next →</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- VIEW 3: CINEMATIC RESULTS CEREMONY -->
+  <main id="view-results" class="view-section">
+    <div class="ceremony-shell" id="ceremony-shell">
+      <!-- Populated by app.js -->
+    </div>
+  </main>
+
+  <!-- Data Scripts (All 394 Verified Questions) -->
+  <script src="data-unit1.js"></script>
+  <script src="data-unit2.js"></script>
+  <script src="data-unit3.js"></script>
+  <script src="data-unit4.js"></script>
+  <script src="data-unit5.js"></script>
+  <script src="sakura.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
